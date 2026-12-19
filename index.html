@@ -382,7 +382,7 @@ body.product-mode .wa{bottom:86px}body.product-mode .to-top{bottom:150px}body.pr
 .wb-info b{color:var(--wine);font-weight:500}.wb-info s{color:var(--muted);margin-left:6px}
 .wb-info em{display:table;font-style:normal;font-size:11px;background:var(--wine);color:#fff;padding:1px 8px}
 #reviews{display:none}
-.ckp-list,#ckPayNote{display:none!important}
+
 </style>
 <style id="shamira-fixes">
 /* ===== Glitch fixes: buffering / vibration ===== */
@@ -615,7 +615,7 @@ section#ckPage,#ckPage section{padding:0}
 <section id="bestsellers"><div class="wrap"><div class="sec-row reveal"><div class="sec-head left"><span class="eyebrow">Our picks</span><h2 class="sec-title">Bestsellers</h2></div><a href="#new" class="link-u" data-filter="best">View All</a></div><div class="row best-row" id="bestRow"></div></div></section>
 
 <section id="look" class="bg-cream"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Campaign</span><h2 class="sec-title">Shop The Look</h2><p class="sec-sub">Styled by our studio. Layer, mix and make it your own.</p></div>
-<div class="look"><div class="look-img reveal"><img id="lookMain" decoding="async" alt="Editorial look styled by Shamira Collection"><span class="look-tag">Look 01 · Evening Soirée</span></div><div class="look-items reveal" data-d="2" id="lookItems"></div></div></div></section>
+<div class="look"><div class="look-img reveal"><img class="is-loading" loading="lazy" src="https://subhvastra.in/cdn/shop/files/Designer_Lehenga_Choli_banner_1_1x1.jpg?v=1740552755" alt="Editorial look styled by Shamira Collection"><span class="look-tag">Look 01 · Evening Soirée</span></div><div class="look-items reveal" data-d="2" id="lookItems"></div></div></div></section>
 
 <section id="trending"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">This week</span><h2 class="sec-title">Trending Now</h2></div>
 <div class="carousel"><button class="car-arrow prev" data-scroll="trendRow" data-dir="-1" aria-label="Scroll left"><svg class="ic"><use href="#i-left"/></svg></button><div class="row trend-row" id="trendRow"></div><button class="car-arrow next" data-scroll="trendRow" data-dir="1" aria-label="Scroll right"><svg class="ic"><use href="#i-right"/></svg></button></div></div></section>
@@ -834,7 +834,7 @@ section#ckPage,#ckPage section{padding:0}
      </div>
 
     </div>
-    <button class="ck-pay" type="submit" id="ckPayBtn">Order on WhatsApp</button>
+    <button class="ck-pay" type="submit" id="ckPayBtn">Buy Now</button>
     <p class="ck-fine">By placing your order you agree to our <a href="#home" data-ck-info>returns and exchange policy</a>. Easy returns and exchange within 7 days.</p>
    </section>
   </form>
@@ -960,7 +960,7 @@ const FAQS=[
 ['What is your return policy?','Eligible unused items with original tags can be returned within 7 days of delivery. This demo storefront does not process real returns.'],
 ['How do I choose the right size?','Use the Size Guide on any product quick view. If you prefer a relaxed fit, choose the larger of two close sizes.'],
 ['Are the product colours exact?','We aim for accurate photography, but colours can vary slightly due to screen settings and lighting.'],
-['Do you offer Cash on Delivery?','No, COD is not available. Place your order on WhatsApp and we will share payment details.'],
+['Do you offer Cash on Delivery?','Yes, Cash on Delivery is available on orders up to ₹15,000. You can also pay online by UPI, card or net banking at checkout.'],
 ];
 const FOOT=[['Shop',['New Arrivals','Kurta Sets','Suit Sets','Anarkali','Sarees']],['Help',['Shipping & Delivery','Returns & Exchanges','Size Guide','Contact Us']],['About',['Our Story','Craft & Care','Journal','Careers']],['Policies',['Privacy Policy','Terms of Use','Refund Policy']]];
 let state={filter:'All',wish:store.get('shamira_wish',[]),cart:store.get('shamira_cart',[]),user:store.get('shamira_user',null),coupon:null,hero:0,qv:null};
@@ -994,7 +994,7 @@ $('#heroPrev').onclick=()=>show(state.hero-1);$('#heroNext').onclick=()=>show(st
 function renderCats(){$('#catGrid').innerHTML=CATS.map(([name,img],i)=>`<a class="cat reveal" href="#new" data-filter="${name}" data-d="${(i%4)+1}">${imageTag(pic(img),name)}<div class="cat-text"><h3>${esc(name)}</h3><span>Shop Now →</span></div></a>`).join('');}
 function filtered(){if(state.filter==='All')return PRODUCTS;if(state.filter==='best')return PRODUCTS.filter(p=>p.badge==='Bestseller');return PRODUCTS.filter(p=>p.cat===state.filter||p.tags.includes(state.filter));}
 function renderGrid(){const filters=['All','Kurta Sets','Suit Sets','Pakistani Suits','Kurtis','Anarkali','Sharara Sets','Sarees','Lehengas','Co-ord Sets','Wedding','Festive','Casual','Office'];$('#chips').innerHTML=filters.map(f=>`<button class="chip ${state.filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('');const list=filtered();$('#gridInfo').textContent=list.length?`${list.length} curated styles selected for you.`:'No products found.';$('#grid').innerHTML=list.length?list.map(p=>card(p)).join(''):`<div class="empty"><h3>No styles found</h3><p>Try another category.</p></div>`;}
-function renderRows(){$('#bestRow').innerHTML=PRODUCTS.filter(p=>p.badge==='Bestseller').slice(0,4).map(p=>card(p,true)).join('');$('#trendRow').innerHTML=PICKS.trending.map(product).filter(Boolean).map(p=>card(p,true)).join('');const lp=product(PICKS.look[0]);if(lp)$('#lookMain').src=pic(lp.img,1000);$('#lookItems').innerHTML=PICKS.look.map(product).filter(Boolean).map(p=>{return `<div class="look-item"><img src="${pic(p.img,300)}" alt="${esc(p.name)}" data-product="${p.id}" onerror="this.src='${PH}'"><div><div class="card-sub">${p.cat}</div><h4>${esc(p.name)}</h4><div class="price"><span class="now">${fmt(p.price)}</span><s>${fmt(p.mrp)}</s></div></div><button class="btn btn-ghost" data-product="${p.id}">View</button></div>`}).join('');}
+function renderRows(){$('#bestRow').innerHTML=PRODUCTS.filter(p=>p.badge==='Bestseller').slice(0,4).map(p=>card(p,true)).join('');$('#trendRow').innerHTML=PICKS.trending.map(product).filter(Boolean).map(p=>card(p,true)).join('');$('#lookItems').innerHTML=PICKS.look.map(product).filter(Boolean).map(p=>{return `<div class="look-item"><img src="${pic(p.img,300)}" alt="${esc(p.name)}" data-product="${p.id}" onerror="this.src='${PH}'"><div><div class="card-sub">${p.cat}</div><h4>${esc(p.name)}</h4><div class="price"><span class="now">${fmt(p.price)}</span><s>${fmt(p.mrp)}</s></div></div><button class="btn btn-ghost" data-product="${p.id}">View</button></div>`}).join('');}
 function renderReviews(){$('#revRow').innerHTML=REVIEWS.map(([q,n,p])=>`<article class="rev"><div class="stars">${stars(5)}</div><q>${q}</q><div class="rev-meta"><div><div class="rev-name">${esc(n)}</div><div class="rev-prod">${esc(p)}</div></div><span class="verified">${svg('i-check','ic')} Verified Buyer</span></div></article>`).join('');}
 function renderFaq(){$('#faqList').innerHTML=FAQS.map(([q,a],i)=>`<div class="faq-item"><button class="faq-q" data-faq="${i}">${esc(q)}${svg('i-plus')}</button><div class="faq-a"><p>${esc(a)}</p></div></div>`).join('');}
 function renderInsta(){$('#instaGrid').innerHTML=PICKS.insta.map((n,i)=>`<a class="insta" href="https://www.instagram.com/shamira.collection4" target="_blank" rel="noopener">${imageTag(pic(n,500),'Shamira Collection community look '+(i+1))}${svg('i-insta')}</a>`).join('');}
@@ -1095,7 +1095,8 @@ function openCheckout(){
 function updateCheckout(){}
 function gotoStep(){}
 function initCheckout(){
-const CFG={FREE_SHIP_AT:FREE,SHIP_FEE:99,EXPRESS_FEE:149,PREPAID_PCT:0,COD_FEE:0,COD_MAX:15000,DEMO:false,WA:'917980910993'};
+const RZP_KEY=''; /* paste your Razorpay Key ID here (rzp_live_...) to take real payments */
+const CFG={FREE_SHIP_AT:FREE,SHIP_FEE:99,EXPRESS_FEE:149,PREPAID_PCT:0,COD_FEE:0,COD_MAX:15000,DEMO:!RZP_KEY,WA:'917980910993'};
 const CK_COUPONS=(window.__shamiraCoupons=window.__shamiraCoupons||{ZARINA10:{type:'pct',value:10,text:'10% off'},WELCOME15:{type:'pct',value:15,text:'15% off'},FESTIVE20:{type:'pct',value:20,text:'20% off'},FREESHIP:{type:'ship',text:'Free delivery'}});
 const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
 const BANKS=['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Kotak Mahindra Bank','Bank of Baroda'];
@@ -1151,7 +1152,7 @@ function renderTotals(c){
   el('ckTotals').innerHTML=h;
   el('ckStdPrice').textContent=(coupon&&CK_COUPONS[coupon].type==='ship')||c.sub>=CFG.FREE_SHIP_AT?'Free':money(CFG.SHIP_FEE);
   const s=el('ckSave');if(c.saved>0){s.hidden=false;s.textContent='You are saving '+money(c.saved)+' on this order.'}else s.hidden=true;
-  el('ckPayBtn').textContent='Order on WhatsApp · '+money(c.total);
+  el('ckPayBtn').textContent='Buy Now · '+money(c.total);
   el('ckCodNudge').textContent=c.prepaidIfAny>0?'Pay online instead and save '+money(c.prepaidIfAny)+' on this order.':'';
 }
 function renderAll(){
@@ -1191,6 +1192,7 @@ el('ckForm').addEventListener('change',e=>{
   document.querySelectorAll('#ckPage .ckp-opt').forEach(o=>o.classList.toggle('on',o.dataset.pay===method));
   document.querySelectorAll('#ckPage .ck-panel-err').forEach(x=>x.classList.remove('bad'));renderAll();});
 el('ckDemo').hidden=!CFG.DEMO;
+if(!CFG.PREPAID_PCT){document.querySelectorAll('#ckPage .ckp-tag').forEach(t=>t.remove());el('ckPayNote').textContent=''}
 function cardBrand(d){if(/^4/.test(d))return 'Visa';if(/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(d))return 'Mastercard';if(/^3[47]/.test(d))return 'Amex';if(/^(60|65|81|82|508)/.test(d))return 'RuPay';return ''}
 function luhn(d){let s=0,alt=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];if(alt){n*=2;if(n>9)n-=9}s+=n;alt=!alt}return s%10===0}
 el('ckForm').addEventListener('input',e=>{
@@ -1214,29 +1216,51 @@ function validate(){
   mark('pin',/^[1-9]\d{5}$/.test(v('ckPin')),'Enter a 6-digit PIN code.',bad);
   mark('city',v('ckCity').length>0,'Enter your city.',bad);
   mark('state',!!v('ckState'),'Select your state.',bad);
+  if(!RZP_KEY){
+  if(method==='upi')mark('upi',/^[\w.\-]{2,256}@[a-zA-Z][a-zA-Z0-9.]{1,63}$/.test(v('ckUpi')),'Enter a valid UPI ID, like name@bank.',bad);
+  if(method==='card'){const d=v('ckCardNum').replace(/\s/g,''),b=cardBrand(d);
+    mark('cnum',d.length>=(b==='Amex'?15:13)&&luhn(d),'Enter a valid card number.',bad);
+    mark('cname',v('ckCardName').length>=2,'Enter the name on the card.',bad);
+    const m=v('ckCardExp').match(/^(\d{2}) \/ (\d{2})$/);let ok=false;if(m){const mm=+m[1],yy=2000+ +m[2];ok=mm>=1&&mm<=12&&new Date(yy,mm,1)>new Date()}
+    mark('cexp',ok,'Enter a valid expiry date.',bad);mark('ccvv',v('ckCardCvv').length===(b==='Amex'?4:3),'Enter the '+(b==='Amex'?'4':'3')+'-digit CVV.',bad);}
+  if(method==='netbanking'&&!bank){el('ckBankErr').classList.add('bad');bad.push(el('ckBankErr'))}
+  if(method==='wallet'&&!wallet){el('ckWalletErr').classList.add('bad');bad.push(el('ckWalletErr'))}
+  }
   return bad;
 }
 function loadSaved(){try{const s=JSON.parse(localStorage.getItem(SAVED_KEY)||'null');if(!s)return;['Email','Phone','First','Last','Addr','Addr2','Pin','City','State'].forEach(k=>{if(s[k])el('ck'+k).value=s[k]});el('ckRemember').checked=true}catch(_){}}
 function persistSaved(){try{if(!el('ckRemember').checked){localStorage.removeItem(SAVED_KEY);return}const o={};['Email','Phone','First','Last','Addr','Addr2','Pin','City','State'].forEach(k=>{o[k]=el('ck'+k).value.trim()});localStorage.setItem(SAVED_KEY,JSON.stringify(o))}catch(_){}}
 /* Connect Razorpay / Cashfree / PayU here. Resolve {ok:true} on success or {ok:false,message:'...'} */
-function processPayment(order){return new Promise(r=>setTimeout(()=>r({ok:true}),1100))}
+function processPayment(order){
+  if(!RZP_KEY||order.method==='cod')return new Promise(r=>setTimeout(()=>r({ok:true}),order.method==='cod'?400:1100));
+  return new Promise(res=>{
+    const open=()=>{try{
+      const z=new Razorpay({key:RZP_KEY,amount:Math.round(order.amount*100),currency:'INR',name:'Shamira Collection',description:'Order payment',
+        prefill:{name:(el('ckFirst').value+' '+el('ckLast').value).trim(),email:el('ckEmail').value.trim(),contact:el('ckPhone').value.trim()},
+        handler:r=>res({ok:true,paymentId:r.razorpay_payment_id}),
+        modal:{ondismiss:()=>res({ok:false,message:'Payment was cancelled.'})}});
+      z.on('payment.failed',r=>res({ok:false,message:(r.error&&r.error.description)||'Payment failed. Please try again.'}));
+      z.open();
+    }catch(err){res({ok:false,message:'Could not open the payment window.'})}};
+    if(window.Razorpay)return open();
+    const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=open;
+    s.onerror=()=>res({ok:false,message:'Could not load the payment window. Check your internet and try again.'});document.head.appendChild(s);
+  });
+}
 el('ckForm').addEventListener('submit',e=>{
   e.preventDefault();if(placing)return;
   const bad=validate();
   if(bad.length){bad[0].scrollIntoView({block:'center',behavior:'smooth'});const inp=bad[0].querySelector&&bad[0].querySelector('input,select');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),250);toast('Check the highlighted fields','err');return}
   const c=calc();if(!c.L.length){renderAll();return}
-  const v=i=>el(i).value.trim();
-  const msg=['Hi Shamira Collection, I want to order:',...c.L.map(x=>'• '+x.p.name+' | Size '+x.it.size+' | Qty '+x.it.qty+' | ₹'+x.p.price*x.it.qty),'Total: ₹'+Math.round(c.total),'Name: '+v('ckFirst')+' '+v('ckLast'),'Phone: '+v('ckPhone'),'Address: '+[v('ckAddr'),v('ckAddr2'),v('ckCity'),v('ckState'),v('ckPin')].filter(Boolean).join(', ')].join('\n');
-  persistSaved();location.href='https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(msg);return;
   if(method==='cod'&&c.total>CFG.COD_MAX){toast('Cash on delivery is available up to '+money(CFG.COD_MAX)+'. Please pay online.','err');return}
   placing=true;const btn=el('ckPayBtn');btn.disabled=true;btn.textContent=method==='cod'?'Placing order…':'Processing payment…';
   processPayment({method,amount:c.total}).then(res=>{
     placing=false;btn.disabled=false;
     if(!res||!res.ok){toast((res&&res.message)||'Payment did not go through. Try again or pick another method.','err');renderAll();return}
-    finish(c);
+    finish(c,res);
   }).catch(err=>{console.error('Checkout error:',err);placing=false;btn.disabled=false;toast('Something went wrong. Please try again.','err');renderAll()});
 });
-function finish(c){
+function finish(c,res){
   persistSaved();
   const id='SHM'+Math.floor(100000+Math.random()*900000);
   const first=el('ckFirst').value.trim(),last=el('ckLast').value.trim();
@@ -1244,6 +1268,7 @@ function finish(c){
   const addr=[el('ckAddr').value.trim(),el('ckAddr2').value.trim(),el('ckCity').value.trim()+', '+el('ckState').value+' '+el('ckPin').value.trim()].filter(Boolean).join(', ');
   const email=el('ckEmail').value.trim(),phone=el('ckPhone').value.trim();
   try{const list=JSON.parse(localStorage.getItem('shamira_orders')||'[]');list.unshift({id,date:new Date().toISOString(),method:LABEL[method],total:c.total,items:c.L.map(x=>({name:x.p.name,size:x.it.size,qty:x.it.qty})),testMode:CFG.DEMO});localStorage.setItem('shamira_orders',JSON.stringify(list.slice(0,20)))}catch(_){}
+  try{if(DB_URL)fetch(DB_URL+'/orders.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,date:new Date().toISOString(),method:LABEL[method],paymentId:(res&&res.paymentId)||'',total:c.total,name:(first+' '+last).trim(),phone:phone,email:email,address:addr,delivery:shipMode==='exp'?'Express':'Standard',items:c.L.map(x=>({name:x.p.name,size:x.it.size,qty:x.it.qty,price:x.p.price})),testMode:CFG.DEMO})}).catch(()=>{})}catch(_){}
   const wa='https://wa.me/'+(window.__shamiraWA||CFG.WA)+'?text='+encodeURIComponent('Hi Shamira Collection, I need help with order '+id+'.');
   el('ckDone').innerHTML='<div class="ck-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2>Order confirmed</h2>'+
    '<p>Thank you, '+esc(first)+'. '+(CFG.DEMO?'This is a test order, so no payment was taken and no email was sent.':'We will send confirmation and tracking updates to '+esc(email)+' and +91 '+esc(phone)+'.')+'</p>'+
